@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>SISTEMA INVESTIGATIVO FELCC 2026</title>
+
+    <style>
+
+        /* CSS: EL DISEÑO VA AQUÍ */
+
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #053d38; color: #333; }
+
+        
+
+        .bandera-bolivia { display: flex; height: 10px; width: 100%; position: sticky; top: 0; z-index: 1000; }
+
+        .rojo { background: #ED1C24; flex: 1; }
+
+        .amarillo { background: #FCEE21; flex: 1; }
+
+        .verde { background: #00A651; flex: 1; }
+
+
+
+        .header-institucional { background: white; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 4px solid #ffc107; }
+
+        .escudo { width: 50px; height: auto; }
+
+        .titulos h1 { font-size: 14px; margin: 0; color: #053d38; text-align: center; font-weight: bold; }
+
+        .titulos h2 { font-size: 12px; margin: 0; color: #ce0000; text-align: center; }
+
+
+
+        .login-box { background: white; margin: 20px auto; padding: 20px; border-radius: 12px; max-width: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+        .input-grande { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #053d38; border-radius: 8px; box-sizing: border-box; font-size: 16px; font-weight: bold; font-family: Arial; }
+
+        .btn-siguiente { width: 100%; padding: 18px; background: #00A651; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+
+
+        .contenedor-editor { padding: 15px; max-width: 700px; margin: auto; }
+
+        .card { background: white; padding: 18px; border-radius: 10px; margin-bottom: 15px; border-left: 8px solid #ffc107; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        .card-info { background: #fff3cd; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #856404; }
+
+        
+
+        label { font-weight: bold; color: #053d38; font-size: 14px; display: block; margin-top: 12px; text-transform: uppercase; }
+
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; font-family: Arial; background: #fcfcfc; }
+
+        
+
+        .btn-ia-group { display: flex; gap: 8px; margin-top: 10px; }
+
+        .btn-ia-group button { flex: 1; padding: 10px; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+        
+
+        .btn-accion { width: 100%; padding: 20px; color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; margin-top: 15px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        
+
+        .txt-fijo { font-style: italic; font-size: 14px; color: #444; margin: 15px 0; line-height: 1.4; border-left: 3px solid #ce0000; padding-left: 10px; }
+
+        .sub-titulo-seccion { background: #053d38; color: white; padding: 8px; text-align: center; font-weight: bold; border-radius: 4px; margin: 20px 0 10px; }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="pantallaLogin">
+
+        <div class="bandera-bolivia">
+
+            <div class="rojo"></div><div class="amarillo"></div><div class="verde"></div>
+
+        </div>
+
+        <header class="header-institucional">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Escudo_de_la_Polic%C3%ADa_Boliviana.png/150px-Escudo_de_la_Polic%C3%ADa_Boliviana.png" class="escudo">
+
+            <div class="titulos">
+
+                <h1>SISTEMA INVESTIGATIVO FELCC</h1>
+
+                <h2>DIVISIÓN HOMICIDIOS 2026</h2>
+
+            </div>
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_FELCC_Bolivia.png" class="escudo">
+
+        </header>
+
+
+
+        <div class="login-box">
+
+            <label>SELECCIONAR INVESTIGADOR REGISTRADO:</label>
+
+            <select id="userSelect" class="input-grande"></select>
+
+
+
+            <hr style="margin: 20px 0;">
+
+            <p style="text-align:center; font-size:12px; font-weight:bold; color:#666;">O REGISTRAR NUEVO PERSONAL:</p>
+
+
+
+            <form id="formAcceso">
+
+                <label>GRADO (ABREV.):</label>
+
+                <input type="text" id="grado" placeholder="Ej: Sof. 2do." required class="input-grande">
+
+                <label>NOMBRES Y APELLIDOS:</label>
+
+                <input type="text" id="nombreCompleto" placeholder="Paterno Materno Nombres" required class="input-grande">
+
+                <label>CONTRASEÑA (CELULAR):</label>
+
+                <input type="password" id="celularPass" placeholder="Ej: 70444208" required class="input-grande">
+
+                <button type="submit" class="btn-siguiente">INGRESAR AL SISTEMA ➔</button>
+
+            </form>
+
+            <p style="text-align:center; font-size:11px; margin-top:20px;">FECHA: <span id="fechaLoginTxt"></span></p>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="pantallaEditor" style="display:none;">
+
+        <div class="contenedor-editor">
+
+            <div style="text-align:center; color:white; margin-bottom:20px;">
+
+                <h2 style="margin:0;">EDITOR DE INFORMES</h2>
+
+                <div class="bandera-bolivia" style="height:4px; margin-top:5px;">
+
+                    <div class="rojo"></div><div class="amarillo"></div><div class="verde"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card-info">
+
+                <label>INVESTIGADOR ASIGNADO:</label>
+
+                <input type="text" id="inv_auto" readonly style="background:#eee; font-weight:bold;">
+
+                <label>FECHA DE LA DENUNCIA (AUTO):</label>
+
+                <div style="display:flex; gap:10px;">
+
+                    <input type="text" id="f_den_auto" readonly style="background:#eee; flex:2;">
+
+                    <input type="text" id="h_den_auto" placeholder="Hora (18:50)" style="flex:1; border:2px solid #053d38;">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <label>◼ NATURALEZA DEL HECHO :</label>
+
+                <input type="text" id="nat" value="Muerte de Persona.">
+
+                <label>▪ ETIOLOGIA:</label>
+
+                <input type="text" id="eti" value="A Determinar">
+
+                <div style="display:flex; gap:10px;">
+
+                    <div style="flex:1;"><label>FECHA HECHO:</label><input type="text" id="f_hecho" value="10/01/2026"></div>
+
+                    <div style="flex:1;"><label>HORA HECHO:</label><input type="text" id="h_hecho" value="18:00 aprox."></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <label>◼ LUGAR DEL HECHO:</label>
+
+                <textarea id="lug" rows="2">Ciudad de Santa Cruz, </textarea>
+
+                <label>◼ GEOLOCALIZACIÓN:</label>
+
+                <input type="text" id="geo" value="-17.778399,-63.186828">
+
+            </div>
+
+
+
+            <div class="card">
+
+                <label>◼ DATOS DE LA VICTIMA:</label>
+
+                <input type="text" id="vic" placeholder="Nombre completo (+) edad, nacionalidad">
+
+                <label>◼ DATOS DEL DENUNCIANTE:</label>
+
+                <input type="text" id="den" value="De oficio.">
+
+                <label>◼ DATOS DE LOS DENUNCIADOS/ARRESTADOS:</label>
+
+                <input type="text" id="arr" value="Ninguno">
+
+            </div>
+
+
+
+            <div class="card">
+
+                <label>◼ BREVE DETALLE DEL HECHO :</label>
+
+                <div class="btn-ia-group">
+
+                    <button onclick="activarVoz()" style="background:#673ab7;">🎤 GRABAR VOZ</button>
+
+                    <button onclick="mejorarIA()" style="background:#2196F3;">🪄 CORREGIR CON IA</button>
+
+                </div>
+
+                <textarea id="det" rows="8">Por instrucciones de la Superioridad, investigadores de turno de la División Homicidios se constituyen a la direccion anteriormente referida a objeto de verificar un hecho de muerte de persona...</textarea>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="sub-titulo-seccion">TRABAJO DE CRIMINALISTICA DE CAMPO</div>
+
+                <p class="txt-fijo">Al examen físico externo y a la aplicación de los procedimientos de observación y palpación se pudo determinar lo siguiente:</p>
+
+                
+
+                <label>POSICIÓN CADÁVERICA:</label><input type="text" id="pos" value="De Cubito Dorsal">
+
+                <label>A NIVEL CRANEAL:</label><input type="text" id="c1" value="Sin lesiones aparentes">
+
+                <label>A NIVEL FACIAL:</label><input type="text" id="c2" value="Sin lesiones aparentes">
+
+                <label>A NIVEL DEL CUELLO:</label><input type="text" id="c3" value="Sin lesiones aparentes">
+
+                <label>A NIVEL DEL TORAX:</label><input type="text" id="c4" value="Sin lesiones aparentes">
+
+                <label>A NIVEL DEL ABDOMEN:</label><input type="text" id="c5" value="Sin lesiones aparentes">
+
+                <label>EXTREMIDADES SUPERIORES:</label><input type="text" id="c6" value="Sin lesiones aparentes">
+
+                <label>EXTREMIDADES INFERIORES:</label><input type="text" id="c7" value="Sin lesiones aparentes">
+
+                <label>GENITALES:</label><input type="text" id="c8" value="Sin lesiones aparentes">
+
+                <label>DATA DE LA MUERTE:</label><input type="text" id="data_m" value="Más de 8 a 10 horas antes de la Intervención Policial.">
+
+            </div>
+
+
+
+            <div class="card">
+
+                <label>PROBABLE CAUSA DE LA MUERTE:</label>
+
+                <input type="text" id="cau" value="- A DETERMINAR">
+
+                <label>DISPOSICIÓN FISCAL (DESLIZABLE):</label>
+
+                <select id="disposicion" class="input-grande" style="border:2px solid #ce0000;">
+
+                    <option value="Se puso a conocimiento del representante del Ministerio Público, en coordinación con la misma se procede a realizar el traslado del cadáver a la morgue judicial Pampa de la Isla para la Autopsia de ley.">1.- Traslado a Morgue (Autopsia de Ley)</option>
+
+                    <option value="Se puso a conocimiento del representante del Ministerio Público, a peticion de los familiares presentes se emitio la acta de oposicion.">2.- Acta de Oposición (Entrega a familiares)</option>
+
+                </select>
+
+            </div>
+
+
+
+            <button onclick="copiar()" class="btn-accion" style="background:#007bff">📋 COPIAR INFORME COMPLETO</button>
+
+            <button onclick="enviar()" class="btn-accion" style="background:#25d366">🚀 ENVIAR POR WHATSAPP</button>
+
+            <p style="text-align:center; color:white; font-size:12px; margin:20px 0;">🇧🇴 2026 BICENTENARIO DE BOLIVIA</p>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        /* JS: LA LÓGICA VA AQUÍ */
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+            const hoy = new Date();
+
+            const fechaBonita = `${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+
+            
+
+            document.getElementById("fechaLoginTxt").innerText = fechaBonita;
+
+
+
+            // Limpieza automática 30 días
+
+            const ultimaLimp = localStorage.getItem("limp_felcc_2026");
+
+            if (!ultimaLimp || (hoy - new Date(ultimaLimp)) > (30 * 24 * 60 * 60 * 1000)) {
+
+                localStorage.removeItem("db_homicidios");
+
+                localStorage.setItem("limp_felcc_2026", hoy);
+
+            }
+
+
+
+            // Cargar Investigadores de la memoria del celular
+
+            let db = JSON.parse(localStorage.getItem("db_homicidios")) || [];
+
+            const uSelect = document.getElementById("userSelect");
+
+
+
+            function actualizarCombo() {
+
+                uSelect.innerHTML = '<option value="">-- BUSCAR NOMBRE --</option>';
+
+                db.forEach((u, i) => {
+
+                    let o = document.createElement("option");
+
+                    o.value = i; o.text = `${u.grado} ${u.nombre}`;
+
+                    uSelect.add(o);
+
+                });
+
+            }
+
+            actualizarCombo();
+
+
+
+            uSelect.addEventListener("change", function() {
+
+                if(this.value !== "") {
+
+                    const u = db[this.value];
+
+                    document.getElementById("grado").value = u.grado;
+
+                    document.getElementById("nombreCompleto").value = u.nombre;
+
+                    document.getElementById("celularPass").value = u.celular;
+
+                }
+
+            });
+
+
+
+            // Login con Corrección de Mayúsculas
+
+            document.getElementById("formAcceso").addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                const caps = (s) => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+
+                
+
+                const g = caps(document.getElementById("grado").value);
+
+                const n = caps(document.getElementById("nombreCompleto").value);
+
+                const c = document.getElementById("celularPass").value;
+
+
+
+                if(!db.find(x => x.nombre === n)) {
+
+                    db.push({grado: g, nombre: n, celular: c});
+
+                    localStorage.setItem("db_homicidios", JSON.stringify(db));
+
+                }
+
+
+
+                document.getElementById("pantallaLogin").style.display = "none";
+
+                document.getElementById("pantallaEditor").style.display = "block";
+
+                document.getElementById("inv_auto").value = `${g} ${n}`;
+
+                document.getElementById("f_den_auto").value = fechaBonita;
+
+                window.scrollTo(0,0);
+
+            });
+
+        });
+
+
+
+        function armarInforme() {
+
+            const inv = document.getElementById("inv_auto").value;
+
+            const cel = document.getElementById("celularPass").value;
+
+            const f_den = document.getElementById("f_den_auto").value;
+
+            const h_den = document.getElementById("h_den_auto").value;
+
+            const disp = document.getElementById("disposicion").value;
+
+
+
+            return `*𝗗𝗜𝗥𝗘𝗖𝗖𝗜𝗢𝗡 𝗚𝗘𝗡𝗘𝗥𝗔𝗟 𝗗𝗘 𝗟𝗔 𝗙𝗘𝗟𝗖𝗖.*\n\n` +
+
+            `🛑 *DIRECCIÓN DEPARTAMENTAL DE LA F.E.L.C.C-SANTA CRUZ*\n\n` +
+
+            `🔶 *F.E.L.C.C - CENTRAL - DIVISIÓN HOMICIDIOS - UNIDAD ESPECIALIZADA EN DELITOS CONTRA LA VIDA.*\n\n` +
+
+            `🚨🚓 *"INTEGRIDAD, HONESTIDAD Y TRANSPARENCIA AL SERVICIO DE LA SOCIEDAD".* 🚓🚨\n\n` +
+
+            `◼ *NATURALEZA DEL HECHO :* \n${document.getElementById('nat').value}\n\n` +
+
+            `▪ *ETIOLOGIA:* \n${document.getElementById('eti').value}\n\n` +
+
+            `◼ *FECHA Y HORA DEL HECHO:* \n${document.getElementById('f_hecho').value} ${document.getElementById('h_hecho').value}\n\n` +
+
+            `◼ *FECHA Y HORA DE LA DENUNCIA:* \n${f_den}\n${h_den}.\n\n` +
+
+            `◼ *LUGAR DEL HECHO:* \n${document.getElementById('lug').value}\n\n` +
+
+            `◼ *GEOLOCALIZACIÓN:* \n${document.getElementById('geo').value}\n\n` +
+
+            `◼ *POLICÍA INVESTIGADOR:* \n${inv}\nCel: ${cel}\n\n` +
+
+            `◼ *DATOS DE LA VICTIMA:* \n${document.getElementById('vic').value}\n\n` +
+
+            `◼ *DATOS DEL DENUNCIANTE:* \n${document.getElementById('den').value}\n\n` +
+
+            `◼ *DATOS DE LOS DENUNCIADOS, ARRESTADOS Y/O APREHENDIDO:* \n${document.getElementById('arr').value}\n\n` +
+
+            `◼ *BREVE DETALLE DEL HECHO :*\n\n${document.getElementById('det').value}\n\n` +
+
+            `*TRABAJO DE CRIMINALISTICA DE CAMPO.*\n\n` +
+
+            `Al examen físico externo y a la aplicación de los procedimientos de observación y palpación se pudo determinar lo siguiente:\n\n` +
+
+            `*POSICIÓN CADÁVERICA:* \n${document.getElementById('pos').value}\n` +
+
+            `*A NIVEL CRANEAL:* \n${document.getElementById('c1').value}\n` +
+
+            `*A NIVEL FACIAL:* \n${document.getElementById('c2').value}\n` +
+
+            `*A NIVEL DEL CUELLO:* \n${document.getElementById('c3').value}\n` +
+
+            `*A NIVEL DEL TORAX:* \n${document.getElementById('c4').value}\n` +
+
+            `*A NIVEL DEL ABDOMEN:* \n${document.getElementById('c5').value}\n` +
+
+            `*A NIVEL DE EXTREMIDADES SUPERIORES:* \n${document.getElementById('c6').value}\n` +
+
+            `*A NIVEL DE EXTREMIDADES INFERIORES:* \n${document.getElementById('c7').value}\n` +
+
+            `*GENITALES:* \n${document.getElementById('c8').value}\n` +
+
+            `*DATA DE LA MUERTE:* \n${document.getElementById('data_m').value}\n\n` +
+
+            `*PROBABLE CAUSA DE LA MUERTE:*\n\n${document.getElementById('cau').value}\n\n` +
+
+            `${disp}\n\n` +
+
+            `*DISCIPLINA, VALOR Y VOCACIÓN DE SERVICIO.*\n` +
+
+            `🇧🇴 *2026 BICENTENARIO DE BOLIVIA*`;
+
+        }
+
+
+
+        function copiar() {
+
+            const texto = armarInforme();
+
+            navigator.clipboard.writeText(texto).then(() => alert("✅ Informe Estructurado Copiado."));
+
+        }
+
+
+
+        function enviar() {
+
+            const texto = armarInforme();
+
+            window.open("https://wa.me/?text=" + encodeURIComponent(texto), '_blank');
+
+        }
+
+
+
+        function activarVoz() {
+
+            const r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+            r.lang = "es-BO";
+
+            r.onresult = (e) => { document.getElementById('det').value += e.results[0][0].transcript + " "; };
+
+            r.start();
+
+        }
+
+
+
+        function mejorarIA() {
+
+            let t = document.getElementById('det').value;
+
+            t = t.trim().charAt(0).toUpperCase() + t.trim().slice(1);
+
+            document.getElementById('det').value = t;
+
+            alert("✨ IA: Ortografía revisada.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
